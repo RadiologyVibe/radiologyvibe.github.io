@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadiologyVibe — AI-Assisted Radiology Tools</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f1e;
+      --surface: #111827;
+      --border: #1e2d45;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 50%, #0a1628 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .logo {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      margin-top: .6rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      letter-spacing: .3px;
+    }
+    .badge-row {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: .6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.25);
+      color: var(--accent);
+      border-radius: 99px;
+      padding: .25rem .85rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .4px;
+    }
+    .badge.purple { background: rgba(129,140,248,.1); border-color: rgba(129,140,248,.25); color: var(--accent2); }
+    .badge.green  { background: rgba(52,211,153,.1);  border-color: rgba(52,211,153,.25);  color: var(--green); }
+
+    /* ── Grid ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-color, var(--accent));
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    .card-stripe {
+      height: 5px;
+      background: var(--accent-color, var(--accent));
+    }
+    .card-body {
+      padding: 1.4rem 1.4rem 1rem;
+      flex: 1;
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: .6rem;
+      line-height: 1;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: .3rem;
+    }
+    .card-subtitle {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .7rem;
+    }
+    .card-desc {
+      font-size: .88rem;
+      color: #94a3b8;
+      line-height: 1.55;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      padding: .9rem 1.4rem;
+    }
+    .tag {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .2rem .6rem;
+      border-radius: 99px;
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .card-footer {
+      padding: .9rem 1.4rem 1.3rem;
+      display: flex;
+      gap: .7rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem 1.1rem;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity .15s, background .15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent-color, var(--accent));
+      color: #000;
+      flex: 1;
+      justify-content: center;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-ghost {
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.09); color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .logo { font-size: 2rem; }
+      main { padding: 2rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RadiologyVibe</div>
+  <p class="tagline">Open-source radiology tools built with AI-assisted development</p>
+  <div class="badge-row">
+    <span class="badge">Education</span>
+    <span class="badge purple">Research</span>
+    <span class="badge green">Clinical</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Education -->
+  <p class="section-label">Education</p>
+  <div class="grid">
+
+    <div class="card" style="--accent-color: #38bdf8;">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-icon">🔬</div>
+        <div class="card-title">RadSigns</div>
+        <div class="card-subtitle">Radiology Signs Encyclopedia</div>
+        <p class="card-desc">40+ classic radiology signs with dark X-ray schematics, mechanisms, differentials, and a 10-question quiz mode.</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">CXR</span>
+        <span class="tag">CT</span>
+        <span class="tag">MRI</span>
+        <span class="tag">Quiz</span>
+        <span class="tag">SVG Schematics</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary" href="https://radsigns.onrender.com" target="_blank" rel="noopener">
+          Launch ↗
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/RadiologyVibe/RadSigns" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card" style="--accent-color: #818cf8;">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-icon">🧠</div>
+        <div class="card-title">DiffDx Builder</div>
+        <div class="card-subtitle">Differential Diagnosis Generator</div>
+        <p class="card-desc">Select imaging findings across 8 body systems to build a scored differential diagnosis list — highlighting can't-miss diagnoses.</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Chest</span>
+        <span class="tag">Abdomen</span>
+        <span class="tag">Brain</span>
+        <span class="tag">Spine</span>
+        <span class="tag">MSK</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary" href="https://diffdx.onrender.com" target="_blank" rel="noopener">
+          Launch ↗
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/RadiologyVibe/DiffDx" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Clinical -->
+  <p class="section-label">Clinical</p>
+  <div class="grid">
+
+    <div class="card" style="--accent-color: #fb923c;">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-icon">☢️</div>
+        <div class="card-title">RadDose</div>
+        <div class="card-subtitle">Radiation Dose Educator</div>
+        <p class="card-desc">Look up, compare and contextualise radiation doses for 40+ exams. Includes a pregnancy calculator and plain-language patient explainer.</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Dose Lookup</span>
+        <span class="tag">Pregnancy</span>
+        <span class="tag">Compare</span>
+        <span class="tag">Patient Script</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary" href="https://raddose.onrender.com" target="_blank" rel="noopener">
+          Launch ↗
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/RadiologyVibe/RadDose" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card" style="--accent-color: #34d399;">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-icon">💉</div>
+        <div class="card-title">ContrastSafe</div>
+        <div class="card-subtitle">Contrast Administration Dashboard</div>
+        <p class="card-desc">ACR 2023 risk stratification for iodinated and gadolinium contrast. Includes NSF classification, reaction drug doses, and premedication protocols.</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Iodinated</span>
+        <span class="tag">Gadolinium</span>
+        <span class="tag">NSF</span>
+        <span class="tag">Reaction Mgmt</span>
+        <span class="tag">Protocols</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary" href="https://contrastsafe.onrender.com" target="_blank" rel="noopener">
+          Launch ↗
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/RadiologyVibe/ContrastSafe" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Research -->
+  <p class="section-label">Research</p>
+  <div class="grid">
+
+    <div class="card" style="--accent-color: #f472b6;">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-icon">📊</div>
+        <div class="card-title">DiagAccuracy</div>
+        <div class="card-subtitle">Diagnostic Accuracy Workbench</div>
+        <p class="card-desc">Full diagnostic test statistics: 2×2 table, ROC curve with AUC, sample size (Buderer), Cohen's kappa, and QUADAS-2 risk-of-bias assessment.</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">ROC / AUC</span>
+        <span class="tag">Sensitivity</span>
+        <span class="tag">Sample Size</span>
+        <span class="tag">Kappa</span>
+        <span class="tag">QUADAS-2</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary" href="https://diagaccuracy.onrender.com" target="_blank" rel="noopener">
+          Launch ↗
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/RadiologyVibe/DiagAccuracy" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    Built with <a href="https://claude.ai/claude-code" target="_blank" rel="noopener">Claude Code</a> &mdash;
+    source on <a href="https://github.com/RadiologyVibe" target="_blank" rel="noopener">GitHub / RadiologyVibe</a>
+  </p>
+  <p style="margin-top:.4rem; color:#374151;">For educational and research purposes only. Not for clinical decision-making.</p>
+</footer>
+
+</body>
+</html>
